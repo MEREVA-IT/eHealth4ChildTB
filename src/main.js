@@ -3,12 +3,14 @@ import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import frTranslations from '../public/locales/fr.json';
 import enTranslations from '../public/locales/en.json';
+import { initReveal, initMobileNav, initStepper } from './interactions.js';
 
 i18next
   .use(LanguageDetector)
   .init({
     fallbackLng: 'fr',
-    debug: true,
+    supportedLngs: ['fr', 'en'],
+    debug: import.meta.env.DEV,
     resources: {
       fr: {
         translation: frTranslations
@@ -22,21 +24,38 @@ i18next
     updateContent();
   });
 
+// Function declaration (hoisted): init() above can call updateContent() synchronously
+function currentLanguage() {
+  return i18next.resolvedLanguage || 'fr';
+}
+
 function updateContent() {
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.getAttribute('data-i18n');
     const options = element.getAttribute('data-i18n-options');
     element.textContent = i18next.t(key, options ? JSON.parse(options) : {});
   });
-  
+
   // Update placeholders
   document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
     const key = element.getAttribute('data-i18n-placeholder');
     element.placeholder = i18next.t(key);
   });
-  
-  // Update html lang attribute
-  document.documentElement.lang = i18next.language;
+
+  // Update image alt texts and aria-labels
+  document.querySelectorAll('[data-i18n-alt]').forEach(element => {
+    element.alt = i18next.t(element.getAttribute('data-i18n-alt'));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(element => {
+    element.setAttribute('aria-label', i18next.t(element.getAttribute('data-i18n-aria')));
+  });
+
+  // Update html lang attribute and the FR / EN switch
+  const lang = currentLanguage();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  });
 }
 
 // Language switcher logic
@@ -46,10 +65,33 @@ window.changeLanguage = function(lng) {
   });
 }
 
+function initLanguageSwitch() {
+  document.querySelectorAll('[data-lang]').forEach(button => {
+    button.addEventListener('click', () => window.changeLanguage(button.dataset.lang));
+  });
+}
+
 // Email validation function
 function validateEmail(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
+}
+
+const MESSAGE_ICONS = {
+  success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>',
+  error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>',
+  warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>',
+};
+
+// Shows a form message; the text goes in as text, never as HTML
+function showMessage(area, type, key) {
+  area.hidden = false;
+  area.className = `notice notice--${type}`;
+  area.innerHTML = MESSAGE_ICONS[type];
+  const text = document.createElement('span');
+  text.setAttribute('data-i18n', key);
+  text.textContent = i18next.t(key);
+  area.appendChild(text);
 }
 
 // Download form handler
@@ -59,105 +101,74 @@ function initDownloadForm() {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     const emailInput = document.getElementById('emailInput');
     const termsCheckbox = document.getElementById('termsCheckbox');
     const messageArea = document.getElementById('messageArea');
-    const messageContent = document.getElementById('messageContent');
     const downloadBtn = document.getElementById('downloadBtn');
-    
+
     const email = emailInput.value.trim();
-    
+
     // Validate email
     if (!validateEmail(email)) {
-      messageArea.classList.remove('hidden');
-      messageContent.className = 'alert alert-error';
-      messageContent.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span data-i18n="download.invalid_email">${i18next.t('download.invalid_email')}</span>
-      `;
+      showMessage(messageArea, 'error', 'download.invalid_email');
       return;
     }
-    
+
     // Check terms acceptance
     if (!termsCheckbox.checked) {
-      messageArea.classList.remove('hidden');
-      messageContent.className = 'alert alert-warning';
-      messageContent.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        <span>${i18next.t('download.terms_accept')}</span>
-      `;
+      showMessage(messageArea, 'warning', 'download.terms_accept');
       return;
     }
-    
+
     // Disable button and show loading
     downloadBtn.disabled = true;
-    downloadBtn.innerHTML = `
-      <span class="loading loading-spinner"></span>
-      <span>${i18next.t('download.button')}</span>
-    `;
-    
+    downloadBtn.classList.add('is-loading');
+    downloadBtn.setAttribute('aria-busy', 'true');
+    messageArea.hidden = true;
+
     // API call to request APK download
     try {
       const response = await fetch('https://projet.pac-ci.org/api-ehealth/api/request-apk-download/', {
         method: 'POST',
         mode: 'cors',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
         body: JSON.stringify({ email })
       });
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
-      const data = await response.json();
-      
-      // Show success message
-      messageArea.classList.remove('hidden');
-      messageContent.className = 'alert alert-success';
-      messageContent.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span data-i18n="download.success_message">${i18next.t('download.success_message')}</span>
-      `;
-      
+
+      await response.json();
+
+      showMessage(messageArea, 'success', 'download.success_message');
+
       // Reset form
       form.reset();
-      
+
     } catch (error) {
-      // Show error message
       console.error('Error requesting APK download:', error);
-      messageArea.classList.remove('hidden');
-      messageContent.className = 'alert alert-error';
-      messageContent.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span data-i18n="download.error_message">${i18next.t('download.error_message')}</span>
-      `;
+      showMessage(messageArea, 'error', 'download.error_message');
     } finally {
       // Re-enable button
       downloadBtn.disabled = false;
-      downloadBtn.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-        </svg>
-        <span data-i18n="download.button" class="text-sm md:text-base text-center leading-tight">${i18next.t('download.button')}</span>
-      `;
+      downloadBtn.classList.remove('is-loading');
+      downloadBtn.removeAttribute('aria-busy');
     }
   });
 }
 
 // Initial update
 document.addEventListener('DOMContentLoaded', () => {
+    initReveal();
+    initMobileNav();
+    initStepper();
+    initLanguageSwitch();
+
     if (i18next.isInitialized) {
         updateContent();
         initDownloadForm();

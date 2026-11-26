@@ -1,325 +1,461 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="cdssTheme">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eHealth4ChildTB - CDSS App</title>
+    <meta name="description" content="Application Android d'aide à la décision clinique pour la tuberculose de l'enfant : modules Évaluation TB et Suivi patient.">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@300;400&family=IBM+Plex+Mono&display=swap">
+    <!-- Lets CSS hide reveal-on-scroll content only when JS can show it again -->
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body class="min-h-screen flex flex-col font-sans bg-base-100">
+<body>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 
-    <!-- Navbar -->
-    <div class="navbar bg-base-100 shadow-sm container mx-auto px-4">
-        <div class="flex-1">
-            <a href="index.html" class="btn btn-ghost text-xl text-primary font-bold flex items-center gap-2">
-                <img src="/assets/logo.png" alt="CDSS Logo" class="h-10 w-auto">
-                <span class="hidden sm:inline">eHealth4ChildTB</span>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container-x site-header__inner">
+            <a href="index.html" class="brand">
+                <img src="/assets/logo.png" alt="" width="233" height="175">
+                <span>eHealth4ChildTB</span>
             </a>
+            <div class="nav">
+                <nav class="nav__links" aria-label="Navigation principale" data-i18n-aria="nav.main_label">
+                    <a href="index.html" class="nav__link" aria-current="page" data-i18n="nav.home">Accueil</a>
+                    <a href="about.html" class="nav__link" data-i18n="nav.about">À propos</a>
+                    <a href="terms.html" class="nav__link" data-i18n="nav.terms">CGU</a>
+                </nav>
+                <span class="nav__sep" aria-hidden="true"></span>
+                <div class="lang" role="group" aria-label="Langue" data-i18n-aria="nav.language">
+                    <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
+                    <span class="lang__slash" aria-hidden="true">/</span>
+                    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+                </div>
+                <a href="#download" class="btn-outline nav__cta" data-i18n="nav.download">Télécharger</a>
+                <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false"
+                    aria-controls="mobile-nav" aria-label="Menu" data-i18n-aria="nav.menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+                </button>
+            </div>
         </div>
-        <div class="flex-none gap-2">
-            <ul class="menu menu-horizontal px-1 hidden md:flex">
-                <li><a href="index.html" class="font-medium text-primary bg-white/20" data-i18n="nav.home">Accueil</a>
-                </li>
-                <li><a href="about.html" class="font-medium" data-i18n="nav.about">À propos</a></li>
-                <li><a href="terms.html" class="font-medium" data-i18n="nav.terms">CGU</a></li>
+        <nav id="mobile-nav" class="mobile-nav" hidden aria-label="Navigation principale" data-i18n-aria="nav.main_label">
+            <ul class="container-x">
+                <li><a href="index.html" aria-current="page" data-i18n="nav.home">Accueil</a></li>
+                <li><a href="about.html" data-i18n="nav.about">À propos</a></li>
+                <li><a href="terms.html" data-i18n="nav.terms">CGU</a></li>
+                <li><a href="#download" data-i18n="nav.download">Télécharger</a></li>
             </ul>
-            <div class="dropdown dropdown-end">
-                <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-                <ul tabindex="0"
-                    class="menu menu-sm dropdown-content mt-3 z-[20] p-2 shadow bg-base-100 rounded-box w-52">
-                    <li><a onclick="changeLanguage('fr')">Français</a></li>
-                    <li><a onclick="changeLanguage('en')">English</a></li>
-                </ul>
-            </div>
-            <!-- Mobile Menu Dropdown -->
-            <div class="dropdown dropdown-end md:hidden">
-                <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h7" />
-                    </svg>
-                </div>
-                <ul tabindex="0"
-                    class="menu menu-sm dropdown-content mt-3 z-[20] p-2 shadow bg-base-100 rounded-box w-52">
-                    <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
-                    <li><a href="about.html" data-i18n="nav.about">À propos</a></li>
-                    <li><a href="terms.html" data-i18n="nav.terms">CGU</a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <div class="hero min-h-[85vh] md:min-h-[85vh] hero-bg relative overflow-hidden">
-        <!-- Decorative circles -->
-        <div class="absolute top-20 right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-20 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-
-        <div class="hero-content flex-col lg:flex-row-reverse gap-8 md:gap-16 max-w-7xl relative z-10 px-4">
-            <div class="w-full lg:w-1/2 flex justify-center animate-float">
-                <!-- Android Phone Mockup -->
-                <div class="phone-mockup">
-                    <div class="phone-screen screenshot-placeholder">
-                        <img src="/assets/captures/splash.png" alt="">
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container-x">
+                <div class="hero__grid">
+                    <div class="hero__copy animate-in">
+                        <p class="label label--dot">
+                            <span class="dot" aria-hidden="true"></span>
+                            <span data-i18n="hero.eyebrow">Application Android · Aide à la décision clinique</span>
+                        </p>
+                        <h1 class="display">
+                            <span data-i18n="hero.title_lead">Simplifier le diagnostic</span>
+                            <span class="tone" data-i18n="hero.title_tail">de la tuberculose pédiatrique</span>
+                        </h1>
+                        <p class="lead lead--hero" data-i18n="hero.subtitle">Une application mobile innovante pour aider les cliniciens dans la prise de décision thérapeutique grâce aux algorithmes TDA.</p>
+                        <div class="hero__ctas">
+                            <a href="#how" class="btn-pill">
+                                <span data-i18n="hero.cta_demo">Voir l'application</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                            </a>
+                            <a href="about.html" class="link hero__more" data-i18n="hero.cta">En savoir plus</a>
+                        </div>
+                    </div>
+                    <div class="hero__visual animate-in" style="--reveal-delay: 150ms">
+                        <div class="phone phone--hero">
+                            <div class="phone__screen">
+                                <img src="/assets/captures/Screenshot_1795695688.png" width="1080" height="2400"
+                                    alt="Menu de l'application : choix entre les modules CDSS – Évaluation TB et CDSS – Suivi patient"
+                                    data-i18n-alt="hero.app_screenshot_alt">
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="w-full lg:w-1/2 text-center lg:text-left animate-fadeInUp">
-                <div class="badge badge-primary badge-lg mb-4 gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    Application Android
-                </div>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-base-content mb-4 md:mb-6 break-words" data-i18n="hero.title">
-                    Simplifier le diagnostic de la tuberculose pédiatrique</h1>
-                <p class="text-lg md:text-xl text-base-content/70 mb-6 md:mb-8 leading-relaxed" data-i18n="hero.subtitle">Une application
-                    mobile innovante pour aider les cliniciens dans la prise de décision thérapeutique.</p>
-                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                    <a href="about.html" class="btn btn-primary btn-md sm:btn-lg rounded-full px-6 sm:px-8 gap-2">
-                        <span data-i18n="hero.cta">En savoir plus</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd"
-                                d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                                clip-rule="evenodd" />
-                        </svg>
-                    </a>
-                    <a href="about.html#contact" data-i18n="hero.contact_us" class="btn btn-outline btn-md sm:btn-lg rounded-full px-6 sm:px-8">Contactez-nous</a>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Benefits Section -->
-    <section class="py-12 md:py-20 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-8 md:mb-16">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4" data-i18n="benefits.title">Pourquoi utiliser le CDSS ?</h2>
-                <div class="w-20 h-1 bg-secondary mx-auto rounded"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-8 md:mb-16">
-                <!-- Card 1 -->
-                <div class="card bg-base-100 shadow-xl border border-base-200 card-hover">
-                    <div class="card-body items-center text-center">
-                        <div
-                            class="w-20 h-20 bg-gradient-to-br from-primary/20 to-primary/5 rounded-2xl flex items-center justify-center mb-4 text-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                        </div>
-                        <h3 class="card-title text-xl break-words" data-i18n="benefits.card1_title">Précision Accrue</h3>
-                        <p class="text-base-content/70 leading-relaxed break-words" data-i18n="benefits.card1_text">Intégration de
-                            l'IA pour la lecture des radiographies.</p>
+                <div class="facts reveal">
+                    <div class="fact">
+                        <span class="label" data-i18n="hero.fact1_label">Algorithmes</span>
+                        <span data-i18n="hero.fact1">TDA recommandés par l'OMS</span>
                     </div>
-                </div>
-                <!-- Card 2 -->
-                <div class="card bg-base-100 shadow-xl border border-base-200 card-hover">
-                    <div class="card-body items-center text-center">
-                        <div
-                            class="w-20 h-20 bg-gradient-to-br from-secondary/20 to-secondary/5 rounded-2xl flex items-center justify-center mb-4 text-secondary">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <h3 class="card-title text-xl break-words" data-i18n="benefits.card2_title">Calcul Automatisé</h3>
-                        <p class="text-base-content/70 leading-relaxed break-words" data-i18n="benefits.card2_text">Évalue
-                            instantanément le score TDA basé sur les symptômes.</p>
+                    <div class="fact">
+                        <span class="label" data-i18n="hero.fact2_label">Étude</span>
+                        <span data-i18n="hero.fact2">Côte d'Ivoire · Mozambique</span>
                     </div>
-                </div>
-                <!-- Card 3 -->
-                <div class="card bg-base-100 shadow-xl border border-base-200 card-hover">
-                    <div class="card-body items-center text-center">
-                        <div
-                            class="w-20 h-20 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-4 text-accent">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <h3 class="card-title text-xl break-words" data-i18n="benefits.card3_title">Écosystème Connecté</h3>
-                        <p class="text-base-content/70 leading-relaxed break-words" data-i18n="benefits.card3_text">Interconnexion
-                            fluide avec DHIS2 pour le suivi.</p>
+                    <div class="fact">
+                        <span class="label" data-i18n="hero.fact3_label">Données</span>
+                        <span data-i18n="hero.fact3">Interconnexion avec DHIS2</span>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Screenshot Context - Android Tablet -->
-            <div class="overflow-x-auto pb-4">
-                <div class="flex gap-4 md:gap-6 justify-start md:justify-evenly min-w-max md:min-w-0 px-4 md:px-0">
-                    <!-- Android Tablet Mockup -->
-                    <div class="phone-mockup flex-shrink-0">
-                        <div class="phone-screen screenshot-placeholder">
-                            <img src="/assets/captures/tb_diagnostic_1.png" alt="">
-                        </div>
+        <!-- 01 Modules -->
+        <section id="modules" class="section">
+            <div class="container-x">
+                <div class="split section-head reveal">
+                    <p class="label split__aside"><span>01 — </span><span data-i18n="sections.modules">Modules</span></p>
+                    <div class="split__main stack">
+                        <h2 class="h2" data-i18n="modules.title">Deux modules, une seule application</h2>
+                        <p class="lead" data-i18n="modules.text">Depuis le menu, le clinicien choisit l'outil dont il a besoin : évaluer un enfant avec les algorithmes TDA, ou retrouver un patient enregistré dans DHIS2 pour obtenir une recommandation.</p>
                     </div>
-                    <div class="phone-mockup flex-shrink-0">
-                        <div class="phone-screen screenshot-placeholder">
-                            <img src="/assets/captures/tb_diagnostic_2.png" alt="">
+                </div>
+
+                <div class="modules">
+                    <article class="module reveal">
+                        <div class="module__top">
+                            <span class="label">Module 01</span>
+                            <svg class="icon-thin" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" /><path d="M7 8.5h4M15 6.5v4M13 8.5h4M7 15.5h4M13 14l3 3M16 14l-3 3" /></svg>
                         </div>
+                        <div class="stack stack--sm">
+                            <h3 class="module__title" data-i18n="modules.tb_title">Évaluation TB</h3>
+                            <p class="body-text module__text" data-i18n="modules.tb_text">Évaluation TB et calcul des scores des algorithmes de décision de traitement (TDA).</p>
+                        </div>
+                        <ol class="numlist">
+                            <li><span class="num">01</span><span data-i18n="how_it_works.step1_title">Choix de l'algorithme</span></li>
+                            <li><span class="num">02</span><span data-i18n="how_it_works.step2_title">Dépistage</span></li>
+                            <li><span class="num">03</span><span data-i18n="how_it_works.step3_title">Score clinique</span></li>
+                            <li><span class="num">04</span><span data-i18n="how_it_works.step4_title">Recommandation</span></li>
+                        </ol>
+                        <a href="#how" class="link arrow-link" data-show-module="tb">
+                            <span data-i18n="modules.see_journey">Voir le parcours</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </a>
+                    </article>
+
+                    <article class="module reveal" style="--reveal-delay: 120ms">
+                        <div class="module__top">
+                            <span class="label">Module 02</span>
+                            <svg class="icon-thin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5 1.2 0 2.3.3 3.2.9" /><circle cx="17" cy="16" r="3" /><path d="M19.2 18.2l2.3 2.3" /></svg>
+                        </div>
+                        <div class="stack stack--sm">
+                            <h3 class="module__title" data-i18n="modules.pt_title">Suivi patient</h3>
+                            <p class="body-text module__text" data-i18n="modules.pt_text">Recherche des patients dans DHIS2 et recommandations.</p>
+                        </div>
+                        <ol class="numlist">
+                            <li><span class="num">01</span><span data-i18n="how_it_works.pt_step1_title">Connexion &amp; établissement</span></li>
+                            <li><span class="num">02</span><span data-i18n="how_it_works.pt_step2_title">Identification du patient</span></li>
+                            <li><span class="num">03</span><span data-i18n="how_it_works.pt_step3_title">Informations du patient</span></li>
+                            <li><span class="num">04</span><span data-i18n="how_it_works.pt_step4_title">Recommandation</span></li>
+                        </ol>
+                        <a href="#how" class="link arrow-link" data-show-module="pt">
+                            <span data-i18n="modules.see_journey">Voir le parcours</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Bénéfices -->
+        <section class="section">
+            <div class="container-x">
+                <div class="split section-head reveal">
+                    <p class="label split__aside"><span>02 — </span><span data-i18n="sections.benefits">Bénéfices</span></p>
+                    <div class="split__main">
+                        <h2 class="h2" data-i18n="benefits.title">Pourquoi utiliser le CDSS ?</h2>
                     </div>
-                    <div class="phone-mockup flex-shrink-0">
-                        <div class="phone-screen screenshot-placeholder">
-                            <img src="/assets/captures/tb_diagnostic_3.png" alt="">
+                </div>
+
+                <div class="cols">
+                    <div class="col reveal">
+                        <div class="col__top">
+                            <span class="num">01</span>
+                            <svg class="icon-thin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3.5" /><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" /></svg>
                         </div>
+                        <h3 class="h3" data-i18n="benefits.card1_title">Précision accrue</h3>
+                        <p class="body-text" data-i18n="benefits.card1_text">Lecture assistée des radiographies et évaluation de la sévérité pour un diagnostic fiable.</p>
                     </div>
-                    <div class="phone-mockup flex-shrink-0">
-                        <div class="phone-screen screenshot-placeholder">
-                            <img src="/assets/captures/tb_diagnostic_4.png" alt="">
+                    <div class="col reveal" style="--reveal-delay: 120ms">
+                        <div class="col__top">
+                            <span class="num">02</span>
+                            <svg class="icon-thin" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" /><path d="M8.5 6.5h7" /><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="1.8" /></svg>
                         </div>
+                        <h3 class="h3" data-i18n="benefits.card2_title">Calcul automatisé</h3>
+                        <p class="body-text" data-i18n="benefits.card2_text">Évalue instantanément le score TDA basé sur les symptômes cliniques et les résultats de laboratoire.</p>
+                    </div>
+                    <div class="col reveal" style="--reveal-delay: 240ms">
+                        <div class="col__top">
+                            <span class="num">03</span>
+                            <svg class="icon-thin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="2.5" /><circle cx="18.5" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M8 6h8M6.8 8.2l4 7.6M17.2 8.2l-4 7.6" /></svg>
+                        </div>
+                        <h3 class="h3" data-i18n="benefits.card3_title">Écosystème connecté</h3>
+                        <p class="body-text" data-i18n="benefits.card3_text">Interconnexion fluide avec DHIS2 pour une collecte et un suivi des données en temps réel.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- How it Works -->
-    <section class="py-12 md:py-20 bg-base-200/50">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-8 md:mb-16">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4" data-i18n="how_it_works.title">Comment ça marche ?</h2>
-                <div class="w-20 h-1 bg-primary mx-auto rounded"></div>
-            </div>
-
-            <div class="flex flex-col lg:flex-row gap-8 md:gap-12 items-center">
-                <!-- Steps Text -->
-                <div class="flex-1 space-y-8">
-                    <div class="flex gap-4">
-                        <div
-                            class="flex-none w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">
-                            1</div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2" data-i18n="how_it_works.step1_title">Saisie des Données
-                            </h3>
-                            <p class="text-base-content/70" data-i18n="how_it_works.step1_desc">Entrez les symptômes
-                                cliniques...</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div
-                            class="flex-none w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center font-bold">
-                            2</div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2" data-i18n="how_it_works.step2_title">Analyse Intelligente
-                            </h3>
-                            <p class="text-base-content/70" data-i18n="how_it_works.step2_desc">Les algorithmes TDA
-                                analysent...</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div
-                            class="flex-none w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold">
-                            3</div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2" data-i18n="how_it_works.step3_title">Recommandation</h3>
-                            <p class="text-base-content/70" data-i18n="how_it_works.step3_desc">Recevez une
-                                recommandation claire...</p>
-                        </div>
+        <!-- 03 Parcours: interactive walkthrough of each module -->
+        <section id="how" class="section section--surface">
+            <div class="container-x">
+                <div class="split section-head reveal">
+                    <p class="label split__aside"><span>03 — </span><span data-i18n="sections.how">Parcours</span></p>
+                    <div class="split__main stack">
+                        <h2 class="h2" data-i18n="how_it_works.title">Comment ça marche ?</h2>
+                        <p class="lead" data-i18n="how_it_works.subtitle">Suivez le parcours d'un clinicien dans chaque module, en 4 étapes.</p>
                     </div>
                 </div>
-                <!-- Screenshot - Android Phone -->
-                <div class="flex-1 flex justify-center">
-                    <div class="phone-mockup">
-                        <div class="phone-screen screenshot-placeholder-how">
-                            <img src="/assets/captures/menu.png" alt="">
+
+                <div data-stepper>
+                    <div class="module-switch reveal">
+                        <span class="label" data-i18n="how_it_works.module_label">Module</span>
+                        <div class="segmented">
+                            <button type="button" data-module-btn="tb" aria-pressed="true" data-i18n="modules.tb_title">Évaluation TB</button>
+                            <button type="button" data-module-btn="pt" aria-pressed="false" data-i18n="modules.pt_title">Suivi patient</button>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Download Section -->
-    <section class="py-12 md:py-20 bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10">
-        <div class="container mx-auto px-4">
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-8 md:mb-12">
-                    <div class="inline-block p-3 bg-primary/10 rounded-2xl mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-12 md:w-12 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <h2 class="text-2xl md:text-4xl font-bold mb-4" data-i18n="download.title">Télécharger l'Application</h2>
-                    <p class="text-lg md:text-xl text-base-content/70" data-i18n="download.subtitle">Entrez votre email professionnel pour recevoir le lien de téléchargement</p>
-                </div>
+                    <div class="how">
+                        <!-- Steps: one tablist per module -->
+                        <div class="reveal">
+                            <div class="steps" data-steps="tb" role="tablist" aria-orientation="vertical"
+                                aria-label="Évaluation TB" data-i18n-aria="modules.tb_title">
+                                <button type="button" class="step" role="tab" id="step-tb-0" aria-controls="how-screen" data-step="0">
+                                    <span class="step__num">01</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.step1_title">Choix de l'algorithme</span>
+                                        <span class="step__desc" data-i18n="how_it_works.step1_desc">Indiquez le profil de l'enfant (VIH, malnutrition aiguë sévère…) et les équipements disponibles (radiographie, échographie) : l'application sélectionne l'algorithme TDA de l'OMS adapté.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                                <button type="button" class="step" role="tab" id="step-tb-1" aria-controls="how-screen" data-step="1">
+                                    <span class="step__num">02</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.step2_title">Dépistage</span>
+                                        <span class="step__desc" data-i18n="how_it_works.step2_desc">Renseignez un éventuel contact avec un cas de tuberculose et les résultats d'examens disponibles (LAM urinaire, Xpert MTB/RIF).</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                                <button type="button" class="step" role="tab" id="step-tb-2" aria-controls="how-screen" data-step="2">
+                                    <span class="step__num">03</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.step3_title">Score clinique</span>
+                                        <span class="step__desc" data-i18n="how_it_works.step3_desc">Cochez les signes et symptômes observés : le score TDA est calculé instantanément.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                                <button type="button" class="step" role="tab" id="step-tb-3" aria-controls="how-screen" data-step="3">
+                                    <span class="step__num">04</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.step4_title">Recommandation</span>
+                                        <span class="step__desc" data-i18n="how_it_works.step4_desc">Obtenez une conduite à tenir claire (traiter, ou revoir l'enfant sous 1 à 2 semaines) avec le résumé des éléments retenus.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                            </div>
 
-                <div class="card bg-base-100 shadow-2xl">
-                    <div class="card-body">
-                        <form id="downloadForm" class="space-y-6">
-                            <div class="form-control">
-                                <label class="label">
-                                    <span class="label-text font-medium" data-i18n="download.email_label">Adresse email</span>
-                                </label>
-                                <div class="relative">
-                                    <input type="email" id="emailInput" placeholder="votre.email@example.com" 
-                                           class="input input-bordered w-full pr-12" 
-                                           data-i18n-placeholder="download.email_placeholder" required>
-                                    <div class="absolute right-4 top-1/2 -translate-y-1/2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                        </svg>
-                                    </div>
+                            <div class="steps" data-steps="pt" role="tablist" aria-orientation="vertical"
+                                aria-label="Suivi patient" data-i18n-aria="modules.pt_title" hidden>
+                                <button type="button" class="step" role="tab" id="step-pt-0" aria-controls="how-screen" data-step="0">
+                                    <span class="step__num">01</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.pt_step1_title">Connexion &amp; établissement</span>
+                                        <span class="step__desc" data-i18n="how_it_works.pt_step1_desc">Choisissez la langue, le pays et votre établissement, puis connectez-vous avec votre nom d'utilisateur et votre mot de passe.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                                <button type="button" class="step" role="tab" id="step-pt-1" aria-controls="how-screen" data-step="1">
+                                    <span class="step__num">02</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.pt_step2_title">Identification du patient</span>
+                                        <span class="step__desc" data-i18n="how_it_works.pt_step2_desc">Saisissez le prénom, le nom et l'identifiant du patient (format XX-000) pour le retrouver dans DHIS2.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                                <button type="button" class="step" role="tab" id="step-pt-2" aria-controls="how-screen" data-step="2">
+                                    <span class="step__num">03</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.pt_step3_title">Informations du patient</span>
+                                        <span class="step__desc" data-i18n="how_it_works.pt_step3_desc">Vérifiez les informations enregistrées dans DHIS2 : établissement, consentement des parents ou tuteurs, identité, date de naissance et numéro de visite.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                                <button type="button" class="step" role="tab" id="step-pt-3" aria-controls="how-screen" data-step="3">
+                                    <span class="step__num">04</span>
+                                    <span class="step__body">
+                                        <span class="step__title" data-i18n="how_it_works.pt_step4_title">Recommandation</span>
+                                        <span class="step__desc" data-i18n="how_it_works.pt_step4_desc">Obtenez le score total et l'algorithme appliqué, un score de confiance, la conduite à tenir et les critères de détermination du TDA.</span>
+                                    </span>
+                                    <span class="step__progress" aria-hidden="true"><span class="step__progress-bar"></span></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="how__phone reveal" style="--reveal-delay: 120ms">
+                            <div class="phone" id="how-screen" role="tabpanel" aria-live="polite">
+                                <div class="phone__screen">
+                                    <!-- Évaluation TB -->
+                                    <img src="/assets/captures/tb_diagnostic_1.png" class="step-img" width="1080" height="2400"
+                                        data-module="tb" data-step-img="0" alt="" data-i18n-alt="how_it_works.step1_alt">
+                                    <img src="/assets/captures/tb_diagnostic_2.png" class="step-img" width="1080" height="2400"
+                                        data-module="tb" data-step-img="1" alt="" data-i18n-alt="how_it_works.step2_alt" loading="lazy">
+                                    <img src="/assets/captures/tb_diagnostic_3.png" class="step-img" width="1080" height="2400"
+                                        data-module="tb" data-step-img="2" alt="" data-i18n-alt="how_it_works.step3_alt" loading="lazy">
+                                    <img src="/assets/captures/tb_diagnostic_4.png" class="step-img" width="1080" height="2400"
+                                        data-module="tb" data-step-img="3" data-variant="0" alt="" data-i18n-alt="how_it_works.step4_alt_follow" loading="lazy">
+                                    <img src="/assets/captures/menu.png" class="step-img step-img--offset" width="1080" height="2400"
+                                        data-module="tb" data-step-img="3" data-variant="1" alt="" data-i18n-alt="how_it_works.step4_alt_treat" loading="lazy">
+                                    <!-- Suivi patient -->
+                                    <img src="/assets/captures/Screenshot_1795695694.png" class="step-img" width="1080" height="2400"
+                                        data-module="pt" data-step-img="0" data-variant="0" alt="" data-i18n-alt="how_it_works.pt_step1_alt_settings" loading="lazy">
+                                    <img src="/assets/captures/Screenshot_1795695698.png" class="step-img" width="1080" height="2400"
+                                        data-module="pt" data-step-img="0" data-variant="1" alt="" data-i18n-alt="how_it_works.pt_step1_alt_login" loading="lazy">
+                                    <img src="/assets/captures/Screenshot_1795695737.png" class="step-img" width="1080" height="2400"
+                                        data-module="pt" data-step-img="1" alt="" data-i18n-alt="how_it_works.pt_step2_alt" loading="lazy">
+                                    <!-- Patient values are blurred in the image file itself -->
+                                    <img src="/assets/captures/suivi_patient_infos_floute.png" class="step-img" width="1080" height="2400"
+                                        data-module="pt" data-step-img="2" alt="" data-i18n-alt="how_it_works.pt_step3_alt" loading="lazy">
+                                    <img src="/assets/captures/Screenshot_1795695749.png" class="step-img" width="1080" height="2400"
+                                        data-module="pt" data-step-img="3" alt="" data-i18n-alt="how_it_works.pt_step4_alt" loading="lazy">
                                 </div>
-                                <label class="label">
-                                    <span class="label-text-alt text-base-content/60" data-i18n="download.email_hint">Utilisez votre email professionnel</span>
-                                </label>
                             </div>
 
-                            <div class="form-control">
-                                <label class="label cursor-pointer justify-start gap-3">
-                                    <input type="checkbox" id="termsCheckbox" class="checkbox checkbox-primary" required>
-                                    <span class="label-text" data-i18n="download.terms_accept">J'accepte les conditions d'utilisation</span>
-                                </label>
+                            <!-- Steps with two possible screens show an example switch -->
+                            <div class="variant-switch" data-variant-switch>
+                                <span class="label" data-i18n="how_it_works.variant_label">Exemple</span>
+                                <div class="segmented segmented--sm" data-variant-group="tb:3">
+                                    <button type="button" data-variant-btn="0" aria-pressed="true" data-i18n="how_it_works.variant_follow">Score 9 · suivi</button>
+                                    <button type="button" data-variant-btn="1" aria-pressed="false" data-i18n="how_it_works.variant_treat">Score 23 · traitement</button>
+                                </div>
+                                <div class="segmented segmented--sm" data-variant-group="pt:0" hidden>
+                                    <button type="button" data-variant-btn="0" aria-pressed="true" data-i18n="how_it_works.variant_settings">Paramètres</button>
+                                    <button type="button" data-variant-btn="1" aria-pressed="false" data-i18n="how_it_works.variant_login">Connexion</button>
+                                </div>
                             </div>
 
-                            <div id="messageArea" class="hidden">
-                                <div id="messageContent" class="alert"></div>
+                            <div class="stepper-nav">
+                                <button type="button" class="icon-btn" data-step-prev aria-label="Étape précédente" data-i18n-aria="how_it_works.prev">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+                                </button>
+                                <span class="step-counter" data-step-counter aria-hidden="true">01 / 04</span>
+                                <button type="button" class="icon-btn" data-step-next aria-label="Étape suivante" data-i18n-aria="how_it_works.next">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                                </button>
                             </div>
-
-                            <button type="submit" id="downloadBtn" class="btn btn-primary btn-block btn-md md:btn-lg gap-2 h-auto min-h-[3rem] md:min-h-[3.5rem] py-3">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                </svg>
-                                <span data-i18n="download.button" class="text-sm md:text-base text-center leading-tight">Obtenir le lien de téléchargement</span>
-                            </button>
-                        </form>
-
-                        <div class="divider"></div>
-
-                        <div class="text-center space-y-4">
-                            <p class="text-sm text-base-content/60" data-i18n="download.professional_only">Cette application est réservée aux professionnels de santé participant à l'étude</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- 04 FAQ -->
+        <section id="faq" class="section">
+            <div class="container-x split">
+                <p class="label split__aside reveal"><span>04 — </span><span data-i18n="sections.faq">FAQ</span></p>
+                <div class="split__main reveal">
+                    <h2 class="h2" style="margin-bottom: clamp(40px, 5vw, 64px)" data-i18n="faq.title">Questions fréquentes</h2>
+                    <div class="faq">
+                        <details name="faq" open>
+                            <summary>
+                                <span data-i18n="faq.q1">Qui peut utiliser l'application ?</span>
+                                <span class="faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1 6h10M6 1v10" /></svg></span>
+                            </summary>
+                            <p class="faq__answer" data-i18n="faq.a1">L'application est réservée aux professionnels de santé participant à l'étude eHealth4ChildTB en Côte d'Ivoire et au Mozambique.</p>
+                        </details>
+                        <details name="faq">
+                            <summary>
+                                <span data-i18n="faq.q2">Comment obtenir l'application ?</span>
+                                <span class="faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1 6h10M6 1v10" /></svg></span>
+                            </summary>
+                            <p class="faq__answer" data-i18n="faq.a2">Saisissez votre email professionnel dans le formulaire ci-dessous : vous recevrez par email un lien pour télécharger l'application Android.</p>
+                        </details>
+                        <details name="faq">
+                            <summary>
+                                <span data-i18n="faq.q3">Qu'est-ce qu'un algorithme TDA ?</span>
+                                <span class="faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1 6h10M6 1v10" /></svg></span>
+                            </summary>
+                            <p class="faq__answer" data-i18n="faq.a3">Les algorithmes de décision de traitement (TDA) sont recommandés par l'OMS depuis 2022 pour décider de traiter ou non un enfant chez qui l'on suspecte une tuberculose, à partir de critères cliniques et, lorsqu'elle est disponible, de la radiographie. Ils sont particulièrement utiles là où les tests de diagnostic sont peu accessibles.</p>
+                        </details>
+                        <details name="faq">
+                            <summary>
+                                <span data-i18n="faq.q4">L'application remplace-t-elle l'avis du clinicien ?</span>
+                                <span class="faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1 6h10M6 1v10" /></svg></span>
+                            </summary>
+                            <p class="faq__answer" data-i18n="faq.a4">Non. L'application est une aide à la décision : la décision finale revient toujours au professionnel de santé, et chaque recommandation le rappelle à l'écran.</p>
+                        </details>
+                        <details name="faq">
+                            <summary>
+                                <span data-i18n="faq.q5">Que deviennent les données saisies ?</span>
+                                <span class="faq__icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M1 6h10M6 1v10" /></svg></span>
+                            </summary>
+                            <p class="faq__answer" data-i18n="faq.a5">L'application est interconnectée avec DHIS2, la plateforme utilisée pour la collecte et le suivi des données de l'étude. La politique de confidentialité détaillée est en cours de rédaction ; pour toute question, contactez Ismaila Ouedraogo (ismaila.ouedraogo@u-bordeaux.fr).</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 Accès / Download -->
+        <section id="download" class="section">
+            <div class="container-x split">
+                <p class="label split__aside reveal"><span>05 — </span><span data-i18n="sections.download">Accès</span></p>
+                <div class="split__main download">
+                    <div class="download__intro reveal">
+                        <h2 class="h2" data-i18n="download.title">Télécharger l'application</h2>
+                        <p class="lead" data-i18n="download.subtitle">Entrez votre email professionnel pour recevoir le lien de téléchargement</p>
+                        <p class="note"><span class="dot" aria-hidden="true"></span><span data-i18n="download.professional_only">Cette application est réservée aux professionnels de santé participant à l'étude</span></p>
+                    </div>
+
+                    <form id="downloadForm" class="download__form reveal" style="--reveal-delay: 120ms">
+                        <div class="field">
+                            <label class="label" for="emailInput" data-i18n="download.email_label">Adresse email</label>
+                            <input type="email" id="emailInput" name="email" autocomplete="email" required
+                                placeholder="votre.email@example.com" data-i18n-placeholder="download.email_placeholder"
+                                aria-describedby="emailHint">
+                            <span class="hint" id="emailHint" data-i18n="download.email_hint">Utilisez votre email professionnel</span>
+                        </div>
+
+                        <div class="check-wrap">
+                            <div class="check">
+                                <input type="checkbox" id="termsCheckbox" required>
+                                <label for="termsCheckbox" data-i18n="download.terms_accept">J'accepte les conditions d'utilisation</label>
+                            </div>
+                            <a href="terms.html" class="link terms-link" data-i18n="download.terms_link">Lire les conditions d'utilisation</a>
+                        </div>
+
+                        <button type="submit" id="downloadBtn" class="btn-pill btn-pill--block">
+                            <span class="spinner" aria-hidden="true"></span>
+                            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+                            <span data-i18n="download.button">Obtenir le lien de téléchargement</span>
+                        </button>
+
+                        <div id="messageArea" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer footer-center p-6 md:p-10 bg-base-200 text-base-content rounded mt-auto">
-        <nav class="grid grid-flow-col gap-3 md:gap-4 text-sm md:text-base">
-            <a href="about.html" class="link link-hover" data-i18n="nav.about">À propos</a>
-            <a href="terms.html" class="link link-hover" data-i18n="nav.terms">CGU</a>
-            <a href="#" class="link link-hover" data-i18n="nav.contact">Contact</a>
-        </nav>
-        <aside>
-            <p class="text-sm md:text-base" data-i18n="footer.rights">© 2026 Projet CDSS TB. Tous droits réservés.</p>
-        </aside>
+    <footer class="site-footer">
+        <div class="container-x site-footer__inner">
+            <a href="index.html" class="brand brand--sm">
+                <img src="/assets/logo.png" alt="" width="233" height="175">
+                <span>eHealth4ChildTB</span>
+            </a>
+            <nav class="footer-nav" aria-label="Pied de page" data-i18n-aria="nav.footer_label">
+                <a href="about.html" class="nav__link" data-i18n="nav.about">À propos</a>
+                <a href="terms.html" class="nav__link" data-i18n="nav.terms">CGU</a>
+                <a href="about.html#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
+            </nav>
+            <p class="copyright" data-i18n="footer.rights">© 2026 Projet CDSS eHealth4ChildTB. Tous droits réservés.</p>
+        </div>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
